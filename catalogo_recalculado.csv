@@ -1,0 +1,15 @@
+ID_Producto,Categoria,Familia,Arquitectura,Linea_Produccion,Origen_Linea,Nucleos,Nombre_Producto,Costo_Fabricacion,Precio_Mercado_Actual,Precio_Escenario_Meta,Stock_Inicial,Entradas_Reproceso,Unidades_Fabricadas,Stock_Final,Referencia_Planta,entradas_calc,fabricadas_calc,stock_final_calc
+CPU-R9-001,Procesador,Ryzen 9,Zen 4,Línea A,Planta Principal,16,Ryzen 9 7950X Zen 4 Línea A,150,550,550,140,20,103,57,Operación estándar de línea U1–U6,20,103,57
+CPU-R9-002,Procesador,Ryzen 9,Zen 4,Línea B,Planta Principal,16,Ryzen 9 7950X Zen 4 Línea B,150,550,550,125,12,103,34,Operación estándar de línea U1–U6,12,103,34
+CPU-R9-003,Procesador,Ryzen 9,Zen 4,Línea A,Planta Principal,12,Ryzen 9 7900X Zen 4 Línea A,150,520,550,130,9,103,36,Operación estándar de línea U1–U6,9,103,36
+CPU-R9-004,Procesador,Ryzen 9,Zen 4,Línea B,Planta Principal,12,Ryzen 9 7900X Zen 4 Línea B,150,520,550,115,5,103,17,Operación estándar de línea U1–U6,5,103,17
+CPU-R9-005,Procesador,Ryzen 9,Zen 5,Línea A,Planta Principal,16,Ryzen 9 9950X Zen 5 Línea A,150,580,580,150,8,102,56,Operación estándar de línea U1–U6,8,102,56
+CPU-R9-006,Procesador,Ryzen 9,Zen 5,Línea B,Planta Principal,16,Ryzen 9 9950X Zen 5 Línea B,150,580,580,120,4,102,22,Operación estándar de línea U1–U6,4,102,22
+CPU-R9-007,Procesador,Ryzen 9,Zen 5,Línea C,Planta Principal,12,Ryzen 9 9900X Zen 5 Línea C,150,540,550,110,7,102,15,Operación estándar de línea U1–U6,7,102,15
+CPU-R9-008,Procesador,Ryzen 9,Zen 5,Línea C,Planta Principal,16,Ryzen 9 9950X3D Zen 5 Línea C,150,600,600,105,10,102,13,Operación estándar de línea U1–U6,10,102,13
+CPU-R5-001,Procesador,Clasificado Ryzen 5,Zen 4,Línea A,Planta Principal,6,Ryzen 5 7600X Reclasificado Línea A,150,280,550,45,6,32,19,Operación estándar de línea U1–U6,6,32,19
+CPU-R5-002,Procesador,Clasificado Ryzen 5,Zen 4,Línea B,Planta Principal,6,Ryzen 5 7600X Reclasificado Línea B,150,280,550,40,9,32,17,Operación estándar de línea U1–U6,9,32,17
+CPU-R5-003,Procesador,Clasificado Ryzen 5,Zen 4,Línea C,Planta Principal,6,Ryzen 5 7600 Reclasificado Línea C,150,260,550,38,5,32,11,Operación estándar de línea U1–U6,5,32,11
+CPU-R5-004,Procesador,Clasificado Ryzen 5,Zen 5,Línea B,Planta Principal,6,Ryzen 5 9600X Reclasificado Línea B,150,290,550,42,8,32,18,Operación estándar de línea U1–U6,8,32,18
+CPU-R5-005,Procesador,Clasificado Ryzen 5,Zen 5,Línea C,Planta Principal,6,Ryzen 5 9600 Reclasificado Línea C,150,270,550,35,4,26,13,Operación estándar de línea U1–U6,4,26,13
+CPU-R5-006,Procesador,Clasificado Ryzen 5,Zen 5,Línea A,Planta Principal,6,Ryzen 5 9600X Reclasificado Línea A,150,290,550,30,7,26,11,Operación estándar de línea U1–U6,7,26,11

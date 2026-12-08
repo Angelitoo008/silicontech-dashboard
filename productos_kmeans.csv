@@ -1,0 +1,15 @@
+ID_Producto,Nombre_Producto,Familia,Arquitectura,Linea_Produccion,unid,err,temp,ciclo,reg,tasa_error_pct,cluster
+CPU-R5-001,Ryzen 5 7600X Reclasificado Línea A,Clasificado Ryzen 5,Zen 4,Línea A,32,25,81.0,56.0,5,78.12,1
+CPU-R5-002,Ryzen 5 7600X Reclasificado Línea B,Clasificado Ryzen 5,Zen 4,Línea B,32,35,84.0,59.0,5,109.38,1
+CPU-R5-003,Ryzen 5 7600 Reclasificado Línea C,Clasificado Ryzen 5,Zen 4,Línea C,32,25,82.0,57.0,5,78.12,1
+CPU-R5-004,Ryzen 5 9600X Reclasificado Línea B,Clasificado Ryzen 5,Zen 5,Línea B,32,30,81.0,56.0,5,93.75,1
+CPU-R5-005,Ryzen 5 9600 Reclasificado Línea C,Clasificado Ryzen 5,Zen 5,Línea C,26,24,84.0,59.0,4,92.31,1
+CPU-R5-006,Ryzen 5 9600X Reclasificado Línea A,Clasificado Ryzen 5,Zen 5,Línea A,26,24,82.0,57.0,4,92.31,1
+CPU-R9-001,Ryzen 9 7950X Zen 4 Línea A,Ryzen 9,Zen 4,Línea A,103,22,73.22222222222223,49.22222222222222,9,21.36,0
+CPU-R9-002,Ryzen 9 7950X Zen 4 Línea B,Ryzen 9,Zen 4,Línea B,103,30,72.88888888888889,48.888888888888886,9,29.13,2
+CPU-R9-003,Ryzen 9 7900X Zen 4 Línea A,Ryzen 9,Zen 4,Línea A,103,22,73.0,49.0,9,21.36,0
+CPU-R9-004,Ryzen 9 7900X Zen 4 Línea B,Ryzen 9,Zen 4,Línea B,103,31,73.11111111111111,49.111111111111114,9,30.1,2
+CPU-R9-005,Ryzen 9 9950X Zen 5 Línea A,Ryzen 9,Zen 5,Línea A,102,21,72.77777777777777,48.77777777777778,9,20.59,0
+CPU-R9-006,Ryzen 9 9950X Zen 5 Línea B,Ryzen 9,Zen 5,Línea B,102,31,73.22222222222223,49.22222222222222,9,30.39,2
+CPU-R9-007,Ryzen 9 9900X Zen 5 Línea C,Ryzen 9,Zen 5,Línea C,102,21,72.88888888888889,48.888888888888886,9,20.59,0
+CPU-R9-008,Ryzen 9 9950X3D Zen 5 Línea C,Ryzen 9,Zen 5,Línea C,102,31,73.0,49.0,9,30.39,2
