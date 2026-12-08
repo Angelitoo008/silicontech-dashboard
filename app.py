@@ -24,24 +24,27 @@ st.set_page_config(
     layout="wide"
 )
 
-CARMESI = "#B91C1C"
-ROJO_VIVO = "#DC2626"
-ROJO_OSCURO = "#7F1D1D"
-CARBON = "#18181B"
-GRAFITO = "#27272A"
-PIZARRA = "#52525B"
-ROSA_SUAVE = "#FEF2F2"
-ROSA_MEDIO = "#FECACA"
-GRIS_CLARO = "#F4F4F5"
+CARMESI = "#B86F70"
+ROJO_VIVO = "#C97972"
+ROJO_OSCURO = "#80595D"
+CARBON = "#263746"
+GRAFITO = "#3D5362"
+PIZARRA = "#607889"
+ROSA_SUAVE = "#F8F1EF"
+ROSA_MEDIO = "#E8D6D1"
+GRIS_CLARO = "#F1F5F7"
 BLANCO = "#FFFFFF"
 
-PALETA_GRAFICAS = [CARBON, ROJO_VIVO, "#991B1B", "#52525B", "#EF4444", "#3F3F46", "#FCA5A5"]
+PALETA_GRAFICAS = ["#526F82", "#C97972", "#789A91", "#8EA4B2", "#D2A18C", "#687F8D", "#A7B9B2"]
 
 plt.rcParams.update({
     "figure.dpi": 120,
     "figure.facecolor": BLANCO,
     "axes.facecolor": BLANCO,
-    "axes.edgecolor": "#D4D4D8",
+    "axes.edgecolor": "#DCE4E8",
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "grid.color": "#E8EEF1",
     "axes.labelcolor": CARBON,
     "text.color": CARBON,
     "xtick.color": PIZARRA,
@@ -148,7 +151,20 @@ st.markdown(
     f"""
     <style>
     .stApp {{
-        background: linear-gradient(180deg, #FAFAFA 0%, #FFFFFF 45%);
+        background: linear-gradient(180deg, #F5F8FA 0%, #FFFFFF 42%);
+        color: {CARBON};
+    }}
+    .block-container {{
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+        max-width: 1500px;
+    }}
+    p, label, [data-testid="stCaptionContainer"] {{ color: {CARBON}; }}
+    [data-testid="stSidebar"] * {{ color: {CARBON}; }}
+    [data-testid="stSidebar"] [data-baseweb="select"] > div {{
+        background-color: {BLANCO};
+        border-color: #DCE4E8;
+        border-radius: 10px;
     }}
     h1, h2, h3 {{
         color: {CARBON};
@@ -166,6 +182,15 @@ st.markdown(
         border-radius: 12px;
         box-shadow: 0 2px 8px rgba(24, 24, 27, 0.05);
     }}
+    [data-testid="stMetric"] {{
+        min-height: 118px;
+        transition: transform 160ms ease, box-shadow 160ms ease;
+    }}
+    [data-testid="stMetric"]:hover {{
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(38, 55, 70, 0.08);
+    }}
+    [data-testid="stMetric"] [data-testid="stMetricValue"] {{ color: {CARBON}; }}
     [data-testid="stMetric"] label {{
         color: {PIZARRA};
         font-weight: 600;
@@ -197,12 +222,12 @@ st.markdown(
         box-shadow: 0 0 0 1px {ROJO_VIVO} !important;
     }}
     .banner-header {{
-        background: linear-gradient(110deg, {CARBON} 0%, {GRAFITO} 62%, {ROJO_OSCURO} 100%);
+        background: linear-gradient(110deg, {CARBON} 0%, {GRAFITO} 100%);
         color: {BLANCO};
         padding: 20px 24px;
         border-radius: 14px;
         margin-bottom: 14px;
-        border-bottom: 4px solid {ROJO_VIVO};
+        border-bottom: 3px solid #AFC3C5;
     }}
     .banner-header h1 {{
         color: {BLANCO};
@@ -224,7 +249,7 @@ st.markdown(
     }}
     .nota-oscura {{
         background: {GRIS_CLARO};
-        border-left: 4px solid {CARBON};
+        border-left: 4px solid #789A91;
         padding: 12px 15px;
         border-radius: 8px;
         color: {CARBON};
