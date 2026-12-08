@@ -910,43 +910,59 @@ with tab_km:
 
 # ---------------- 8. Datos y calidad ----------------
 with tab_datos:
-    st.subheader("Auditoría de calidad e integridad de los datos")
-    a, b, c = st.columns(3)
-    a.metric("Registros analizados", f"{len(ventas):,}")
-    b.metric("Modelos en catálogo", f"{len(catalogo):,}")
-    c.metric("Duplicados en ID_Registro", f"{int(ventas['ID_Registro'].duplicated().sum())}")
+    try:
+        clave_calidad = st.secrets.get("quality_password", "")
+    except Exception:
+        clave_calidad = ""
+    if not clave_calidad:
+        st.warning("El acceso a Datos y calidad no esta configurado. Anade quality_password en Streamlit Secrets.")
+    else:
+        with st.form("form_datos_calidad"):
+            clave_ingresada = st.text_input("Contrasena para abrir Datos y calidad", type="password")
+            desbloquear = st.form_submit_button("Desbloquear")
 
-    validaciones = pd.DataFrame([
-        {"Regla de calidad": "Valores nulos en variables críticas", "Incidencias": int(ventas[["Unidades", "Errores", "Temp_C", "Tiempo_Ciclo", "Familia", "Lote"]].isna().sum().sum()), "Estado": "Validado"},
-        {"Regla de calidad": "Registros duplicados (ID_Registro)", "Incidencias": int(ventas["ID_Registro"].duplicated().sum()), "Estado": "Validado"},
-        {"Regla de calidad": "Valores negativos en producción/defectos", "Incidencias": int(((ventas["Unidades"] < 0) | (ventas["Errores"] < 0)).sum()), "Estado": "Validado"},
-        {"Regla de calidad": "Clasificaciones fuera de catálogo", "Incidencias": int((~ventas["Familia"].isin(["Ryzen 9", "Clasificado Ryzen 5"])).sum()), "Estado": "Validado"},
-        {"Regla de calidad": "Temperatura fuera de rango operativo (50-110 °C)", "Incidencias": int(((ventas["Temp_C"] < 50) | (ventas["Temp_C"] > 110)).sum()), "Estado": "Validado"},
-        {"Regla de calidad": "Defectos mayores a unidades producidas", "Incidencias": int((ventas["Errores"] > ventas["Unidades"]).sum()), "Estado": "Validado"},
-    ])
-    st.dataframe(validaciones, use_container_width=True, hide_index=True)
+        if desbloquear:
+            st.session_state["datos_calidad_autorizado"] = clave_ingresada == clave_calidad
 
-    st.write(
-        "Los datos limpios conservan los 100 registros validados del periodo (1 al 29 de noviembre de 2026) "
-        "y los 14 modelos del catálogo con sus saldos de inventario recalculados. Los identificadores de "
-        "operadores y supervisores se encuentran seudonimizados."
-    )
+        if st.session_state.get("datos_calidad_autorizado", False):
+            st.subheader("Auditoría de calidad e integridad de los datos")
+            a, b, c = st.columns(3)
+            a.metric("Registros analizados", f"{len(ventas):,}")
+            b.metric("Modelos en catálogo", f"{len(catalogo):,}")
+            c.metric("Duplicados en ID_Registro", f"{int(ventas['ID_Registro'].duplicated().sum())}")
 
-    st.subheader("Tabla detallada de registros de producción")
-    busqueda = st.text_input("Buscar por lote, modelo, ID de registro o línea", "")
-    vista = df.copy()
-    if busqueda.strip():
-        q = busqueda.strip().lower()
-        vista = vista[
-            vista["Lote"].str.lower().str.contains(q)
-            | vista["Nombre_Producto"].str.lower().str.contains(q)
-            | vista["ID_Registro"].str.lower().str.contains(q)
-            | vista["Linea_Produccion"].str.lower().str.contains(q)
-        ]
-    if not es_admin:
-        vista = vista.drop(columns=[col for col in FINANCIERAS if col in vista.columns], errors="ignore")
-    st.dataframe(vista, use_container_width=True, hide_index=True)
+            validaciones = pd.DataFrame([
+                {"Regla de calidad": "Valores nulos en variables críticas", "Incidencias": int(ventas[["Unidades", "Errores", "Temp_C", "Tiempo_Ciclo", "Familia", "Lote"]].isna().sum().sum()), "Estado": "Validado"},
+                {"Regla de calidad": "Registros duplicados (ID_Registro)", "Incidencias": int(ventas["ID_Registro"].duplicated().sum()), "Estado": "Validado"},
+                {"Regla de calidad": "Valores negativos en producción/defectos", "Incidencias": int(((ventas["Unidades"] < 0) | (ventas["Errores"] < 0)).sum()), "Estado": "Validado"},
+                {"Regla de calidad": "Clasificaciones fuera de catálogo", "Incidencias": int((~ventas["Familia"].isin(["Ryzen 9", "Clasificado Ryzen 5"])).sum()), "Estado": "Validado"},
+                {"Regla de calidad": "Temperatura fuera de rango operativo (50-110 °C)", "Incidencias": int(((ventas["Temp_C"] < 50) | (ventas["Temp_C"] > 110)).sum()), "Estado": "Validado"},
+                {"Regla de calidad": "Defectos mayores a unidades producidas", "Incidencias": int((ventas["Errores"] > ventas["Unidades"]).sum()), "Estado": "Validado"},
+            ])
+            st.dataframe(validaciones, use_container_width=True, hide_index=True)
 
+            st.write(
+                "Los datos limpios conservan los 100 registros validados del periodo (1 al 29 de noviembre de 2026) "
+                "y los 14 modelos del catálogo con sus saldos de inventario recalculados. Los identificadores de "
+                "operadores y supervisores se encuentran seudonimizados."
+            )
+
+            st.subheader("Tabla detallada de registros de producción")
+            busqueda = st.text_input("Buscar por lote, modelo, ID de registro o línea", "")
+            vista = df.copy()
+            if busqueda.strip():
+                q = busqueda.strip().lower()
+                vista = vista[
+                    vista["Lote"].str.lower().str.contains(q)
+                    | vista["Nombre_Producto"].str.lower().str.contains(q)
+                    | vista["ID_Registro"].str.lower().str.contains(q)
+                    | vista["Linea_Produccion"].str.lower().str.contains(q)
+                ]
+            if not es_admin:
+                vista = vista.drop(columns=[col for col in FINANCIERAS if col in vista.columns], errors="ignore")
+            st.dataframe(vista, use_container_width=True, hide_index=True)
+        else:
+            st.info("Esta seccion esta protegida. Ingresa la contrasena para consultar los datos y las validaciones.")
 st.divider()
 st.caption(
     "SiliconTech Manufacturing · Dashboard Académico de Análisis y Exploración de Datos · "
